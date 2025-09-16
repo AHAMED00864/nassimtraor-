@@ -1,0 +1,214 @@
+[20:12, 16/09/2025] Nassim AHAMED: <!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>INSTI — Réseau des étudiant·e·s Génie Civil</title>
+  <style>
+    :root{--bg:#f0f2f5;--accent1:#1877f2;--card:#fff;--muted:#6b7280}
+    *{box-sizing:border-box;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial}
+    body{margin:0;background:var(--bg);color:#111}
+
+    /* --- Header animated image --- */
+    .hero{
+      height:240px;position:relative;overflow:hidden;background:linear-gradient(120deg,#ff7a7a,#7a9bff,#7affc9);display:flex;align-items:center;justify-content:center;color:white
+    }
+    .hero::after{
+      content:'';position:absolute;inset:0;mix-blend-mode:overlay;opacity:0.35;background:radial-gradient(circle at 10% 20%, rgba(255,255,255,0.25), transparent 10%), radial-gradient(circle at 90% 80%, rgba(0,0,0,0.12), transparent 15%);
+    }
+    .hero .moving{
+      position:absolute;inset:-20% -40%;background:linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.12), rgba(255,255,255,0.06));transform:skewX(-10deg);animation:slide 10s linear infinite;
+    }
+    @keyframes slide{0%{transform:translateX(-100%) skewX(-10deg)}100%{transform:translateX(100%) skewX(-10deg)}}
+    .hero-inner{z-index:2;display:flex;gap:24px;align-items:center;width:100%;max-width:1100px;padding:24px}
+    .hero-title{flex:1}
+    .logo{font-weight:700;font-size:28px;letter-spacing:0.3px}
+    .tagline{margin-top:8px;opacity:0.95}
+
+    /* --- Layout like FB landing (left info, right signup) --- */
+    .container{max-width:1100px;margin:24px auto;display:grid;grid-template-columns:1fr 420px;gap:24px;padding:0 16px}
+    .brand-box{background:var(--card);padding:28px;border-radius:10px;box-shadow:0 6px 18px rgba(17,24,39,0.06)}
+    .signup{background:var(--card);padding:18px;border-radius:10px;box-shadow:0 6px 18px rgba(17,24,39,0.06)}
+    h1{margin:0 0 10px 0}
+    p.lead{color:var(--muted);margin:0}
+
+    /* --- form --- */
+    label{display:block;font-size:13px;margin:8px 0 4px}
+    input[type=text],input[type=password],input[type=file],select{width:100%;padding:10px;border-radius:6px;border:1px solid #e5e7eb}
+    .row{display:flex;gap:8px}
+    .btn{display:inline-block;padding:10px 14px;border-radius:6px;border:0;background:var(--accent1);color:white;font-weight:600;cursor:pointer}
+    .btn.secondary{background:#e4e6eb;color:#111}
+
+    /* --- messaging page --- */
+    .app{max-width:1100px;margin:18px auto;padding:16px;display:grid;grid-template-columns:260px 1fr;gap:16px}
+    .panel{background:var(--card);padding:14px;border-radius:10px;box-shadow:0 6px 18px rgba(17,24,39,0.04)}
+    .user-item{display:flex;gap:10px;align-items:center;padding:8px;border-radius:8px;cursor:pointer}
+    .user-item img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+    .messages{height:66vh;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+    .msg{max-width:65%;padding:10px;border-radius:10px;background:#f3f4f6}
+    .msg.me{align-self:flex-end;background:var(--accent1);color:white}
+    .compose{display:flex;gap:8px;padding:8px}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* small responsive */
+    @media(max-width:880px){.container{grid-template-columns:1fr}.app{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="moving" aria-hidden></div>
+    <div class="hero-inner">
+      <div class="hero-title">
+        <div class="logo">INSTI — Génie Civil</div>
+        <div class="tagline">Réseau des étudiants — inscris-toi, discute, partage des idées et des fichiers.</div>
+      </div>
+      <div class="hero-actions small">
+        <div>Bienvenue — crée rapidement ton compte étudiant.</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="main-root">
+    <section class="brand-box">
+      <h1>INSTI — Communauté Génie Civil</h1>
+      <p class="lead">Un espace libre pour les étudiants d'INSTI génie civil : créer un profil, partager une photo et discuter dans le salon commun.</p>
+
+      <hr style="margin:18px 0" />
+      <strong>Fonctionnalités :</strong>
+      <ul>
+        <li>Inscription locale (nom, promo, photo)</li>
+        <li>Connexion / changement d'utilisateur</li>
+        <li>Salon de discussion global : tous les messages sont visibles par tous</li>
+        <li>Stockage côté client via <code>localStorage</code> (prototype simple)</li>
+      </ul>
+
+      <p class="small">Note : cette démo fonctionne entièrement dans ton navigateur. Pour un vrai site multi-utilisateur, il faudra un serveur (API + base de données).</p>
+    </section>
+
+    <aside class="signup" id="signup-area">
+      <h2>Inscription</h2>
+      <div id="signup-feedback" class="small" style="margin-bottom:8px;color:crimson"></div>
+      <label>Nom complet</label>
+      <input id="name" type="text" placeholder="Ex: Ahamed" />
+
+      <label>Promotion</label>
+      <input id="promo" type="text" placeholder="Ex: 2025 - Génie Civil" />
+
+      <label>Photo de profil (optionnel)</label>
+      <input id="photo" type="file" accept="image/*" />
+
+      <div style="margin-top:10px">
+        <button id="btn-signup" class="btn">S'inscrire</button>
+        <button id="btn-go-login" class="btn secondary" style="margin-left:8px">Se connecter</button>
+      </div>
+
+      <hr style="margin:12px 0" />
+      <div>
+        <strong>Utilisateurs existants :</strong>
+        <div id="users-list" style="margin-top:8px"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Messaging UI (hidden until login) -->
+  <section id="app" style="display:none">
+    <div class="app">
+      <div class="panel" style="height:80vh;overflow:auto">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <strong>Étudiants</strong>
+          <button id="btn-logout" class="btn secondary">Se déconnecter</button>
+        </div>
+        <div id="users-panel"></div>
+      </div>
+
+      <div class="panel" style="display:flex;flex-direction:column">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+          <img id="me-avatar" src="" style="width:56px;height:56px;border-radius:50%;object-fit:cover" />
+          <div>
+            <div id="me-name" style="font-weight:700"></div>
+            <div id="me-promo" class="small"></div>
+          </div>
+        </div>
+
+        <div class="messages" id="messages"></div>
+
+        <div class="compose">
+          <input id="msg-input" type="text" placeholder="Écris un message..." />
+          <button id="send-btn" class="btn">Envoyer</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    /* --- Utilitaires de stockage simple --- */
+    const STORAGE_USERS = 'insti_users_v1';
+    const STORAGE_MESSAGES = 'insti_msgs_v1';
+
+    function loadUsers(){try{return JSON.parse(localStorage.getItem(STORAGE_USERS)||'[]')}catch(e){return[]}}
+    function saveUsers(u){localStorage.setItem(STORAGE_USERS,JSON.stringify(u))}
+    function loadMsgs(){try{return JSON.parse(localStorage.getItem(STORAGE_MESSAGES)||'[]')}catch(e){return[]}}
+    function saveMsgs(m){localStorage.setItem(STORAGE_MESSAGES,JSON.stringify(m))}
+
+    /* --- Render utilisateurs list in signup area --- */
+    function renderUsersList(){const cont=document.getElementById('users-list');cont.innerHTML='';const users=loadUsers();if(!users.length){cont.innerHTML='<div class="small">Aucun utilisateur inscrit.</div>';return;}users.forEach(u=>{const el=document.createElement('div');el.className='user-item';el.innerHTML=<img src="${u.photo||'data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'64\' height=\'64\'><rect width=\'100%\' height=\'100%\' fill=\'%2388B7FF\'/><text x=\'50%\' y=\'55%\' dominant-baseline=\'middle\' text-anchor=\'middle\' font-size=\'20\' fill=\'white\'>${u.name[0]||'U'}</text></svg>'}"/> <div style="flex:1"><strong>${u.name}</strong><div class="small">${u.promo||''}</div></div>;
+      el.addEventListener('click',()=>{loginAs(u.id)})
+      cont.appendChild(el)
+    })}
+
+    /* --- Signup / login flow (client-only demo) --- */
+    function uploadFileToDataUrl(file){return new Promise((res,rej)=>{if(!file){res(null);return}const r=new FileReader();r.onload=e=>res(e.target.result);r.onerror=err=>rej(err);r.readAsDataURL(file)})}
+
+    document.getElementById('btn-signup').addEventListener('click',async()=>{
+      const name=document.getElementById('name').value.trim();
+      const promo=document.getElementById('promo').value.trim();
+      const file=document.getElementById('photo').files[0];
+      const fb=document.getElementById('signup-feedback');fb.textContent='';
+      if(!name){fb.textContent='Le nom est requis.';return}
+      const users=loadUsers();const id=Date.now().toString(36);
+      const photo=await uploadFileToDataUrl(file);
+      users.push({id,name,promo,photo});saveUsers(users);renderUsersList();fb.style.color='green';fb.textContent='Inscription réussie — connexion en cours...';setTimeout(()=>loginAs(id),500)
+    })
+
+    document.getElementById('btn-go-login').addEventListener('click',()=>{const list=loadUsers();if(!list.length){document.getElementById('signup-feedback').textContent='Aucun compte trouvé, inscris-toi d'abord.';return}loginAs(list[0].id)})
+
+    function loginAs(id){const users=loadUsers();const u=users.find(x=>x.id===id);if(!u)return;sessionStorage.setItem('insti_current',id);showAppFor(u)}
+
+    function showAppFor(u){document.getElementById('main-root').style.display='none';document.getElementById('app').style.display='block';document.getElementById('me-avatar').src=u.photo||('data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'64\' height=\'64\'><rect width=\'100%\' height=\'100%\' fill=\'%2388B7FF\'/><text x=\'50%\' y=\'55%\' dominant-baseline=\'middle\' text-anchor=\'middle\' font-size=\'20\' fill=\'white\'>'+(u.name[0]||'U')+'</text></svg>');
+      document.getElementById('me-name').textContent=u.name;document.getElementById('me-promo').textContent=u.promo||'';
+      renderUsersPanel();renderMessages();
+    }
+
+    document.getElementById('btn-logout').addEventListener('click',()=>{sessionStorage.removeItem('insti_current');document.getElementById('app').style.display='none';document.getElementById('main-root').style.display='grid'})
+
+    /* --- Users panel (left) --- */
+    function renderUsersPanel(){const cont=document.getElementById('users-panel');cont.innerHTML='';const users=loadUsers();const meId=sessionStorage.getItem('insti_current');users.forEach(u=>{const el=document.createElement('div');el.className='user-item';el.innerHTML=<img src="${u.photo||'data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'64\\' height=\\'64\\'><rect width=\\'100%\\' height=\\'100%\\' fill=\\'%2388B7FF\\'/><text x=\\'50%\\' y=\\'55%\\' dominant-baseline=\\'middle\\' text-anchor=\\'middle\\' font-size=\\'20\\' fill=\\'white\\'>${u.name[0]||'U'}</text></svg>'}" /><div style="flex:1"><strong>${u.name}</strong><div class="small">${u.promo||''}</div></div>;
+      if(u.id===meId)el.style.background='#f3f4f6';cont.appendChild(el)})}
+
+    /* --- Messaging --- */
+    document.getElementById('send-btn').addEventListener('click',sendMessage)
+    document.getElementById('msg-input').addEventListener('keydown',e=>{if(e.key==='Enter')sendMessage()})
+
+    function sendMessage(){const text=document.getElementById('msg-input').value.trim();if(!text)return;const users=loadUsers();const meId=sessionStorage.getItem('insti_current');const me=users.find(u=>u.id===meId);if(!me)return;const msgs=loadMsgs();const msg={id:Date.now().toString(36),text,from:me.id,name:me.name,photo:me.photo,ts:new Date().toISOString()};msgs.push(msg);saveMsgs(msgs);document.getElementById('msg-input').value='';renderMessages();}
+
+    function renderMessages(){const box=document.getElementById('messages');box.innerHTML='';const msgs=loadMsgs();const users=loadUsers();const meId=sessionStorage.getItem('insti_current');msgs.forEach(m=>{const el=document.createElement('div');el.className='msg '+(m.from===meId? 'me':'');el.innerHTML=<div style="display:flex;gap:10px;align-items:flex-end"><img src="${m.photo||'data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'44\\' height=\\'44\\'><rect width=\\'100%\\' height=\\'100%\\' fill=\\'%2388B7FF\\'/><text x=\\'50%\\' y=\\'55%\\' dominant-baseline=\\'middle\\' text-anchor=\\'middle\\' font-size=\\'16\\' fill=\\'white\\'>${(m.name||'U')[0]}</text></svg>'}" style="width:36px;height:36px;border-radius:50%;object-fit:cover"/> <div><div style="font-weight:700;font-size:14px">${m.name}</div><div style="font-size:14px">${escapeHtml(m.text)}</div><div class="small" style="margin-top:6px">${new Date(m.ts).toLocaleString()}</div></div></div>;
+      box.appendChild(el)
+    })
+    box.scrollTop = box.scrollHeight
+    }
+
+    function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]))}
+
+    /* --- init --- */
+    renderUsersList();
+    // auto-login if session exists
+    const current=sessionStorage.getItem('insti_current');if(current){const users=loadUsers();const u=users.find(x=>x.id===current);if(u)showAppFor(u)}
+
+    // small demo seed if no users
+    if(!loadUsers().length){const demo=[{id:'u1',name:'Ahamed',promo:'Promo 2025',photo:null},{id:'u2',name:'Farida',promo:'Promo 2025',photo:null}];saveUsers(demo)}
+    if(!loadMsgs().length){saveMsgs([{id:'m1',from:'u2',name:'Farida',photo:null,text:'Salut tout le monde !',ts:new Date().toISOString()}])}
+    renderUsersList();
+
+  </script>
+</body>
+</html>
